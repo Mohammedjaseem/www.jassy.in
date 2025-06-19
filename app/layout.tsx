@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Mohammed Jaseem | Software Engineer',
-  description: 'Mohammed Jaseem is a software engineer with a passion for building scalable and efficient web applications.',
-  generator: 'Mohammed Jaseem',
+  title: 'v0 App',
+  description: 'Created with v0',
+  generator: 'v0.dev',
 }
 
 export default function RootLayout({
