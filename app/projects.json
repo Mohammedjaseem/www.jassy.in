@@ -1,0 +1,60 @@
+{
+  "bizforz": {
+    "title": "Bizforz Solutions Pvt Ltd",
+    "description": "What began as Connect has grown into Bizforz. As co-founder, I lead product vision, the technology roadmap, and backend architecture for software that simplifies daily business and institutional operations. The ecosystem brings together workflows, CRM, ticketing, field service, and learning. My work spans Python/Django services, REST APIs, multi-tenant design, integrations, cloud infrastructure, and mentoring the engineering team.",
+    "url": "https://www.linkedin.com/company/bizforz/"
+  },
+  "inceptra": {
+    "title": "Inceptra 2.0",
+    "description": "For the All Kerala Dental Colleges Inter Arts and Academic Fest at Malabar Dental College & Research Centre, I led a three-person team and handled backend development, hosting, and overall platform management. We built registration and volunteer tools covering food and accommodation, event results, ticket validation, a live scoreboard, photos, and WhatsApp notifications.",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7172483033285976064/"
+  },
+  "bakery": {
+    "title": "Bakery operations",
+    "description": "Bakery teams need to connect what they produce with what they sell. This Core Backend module models raw materials, recipes, stock movements, production batches, customer-specific pricing, billing, returns, supplier transactions, payroll, and vehicle expenses. The backend brings those workflows into one company-scoped operational system.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "fleet": {
+    "title": "GPS & fleet tracking",
+    "description": "The GPS module handles vehicles, devices and their assignments, incoming positions, detected trips and stops, geofences, overspeed events, and alert rules. Its APIs include location history and replay, trip analytics, time-limited sharing, maintenance schedules, and notification delivery tools. The engineering spans device ingestion, location processing, and company-scoped fleet APIs.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "service": {
+    "title": "Ticketing & field service",
+    "description": "Core Backend contains both Ticketlytics and a lighter service-management module. Together, their source covers configurable ticket workflows and permissions, engineer assignments, customer records, quotations, invoices, attachments, service schedules, spare requests and dispatch, collections, and engineer payments. These systems turn service work into a trackable workflow from enquiry through follow-up.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "travel": {
+    "title": "Travel agency operations",
+    "description": "Travelytics models agencies, customers, partner agencies, their drivers and vehicles, trip assignments, trip expenses, payments, driver settlements, and renewals. Reporting and dashboard APIs bring the operational and financial records together. The backend also preserves trip driver and vehicle assignment history rather than treating assignments as a single field.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "rental": {
+    "title": "Rental inventory & billing",
+    "description": "Rentalytics provides commodity catalogs, stock adjustments, customers, rental transactions, item-level return events, bills, additional charges, payments, and expenses. Its APIs include cancellations, customer ledgers, outstanding balances, collection reports, and WhatsApp sharing of rental and billing information.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "hostel": {
+    "title": "Hostel management",
+    "description": "Hostellytics models hostels, team memberships, rooms, plans, residents, room stays, assets, payment sessions, expenses, and move-outs. Its workflow endpoints cover occupancy, renewals, outstanding payments, ledgers, and team access, giving accommodation operators a connected view of residents and rent.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "gym": {
+    "title": "Gym memberships & operations",
+    "description": "Gymlytics includes gyms and staff access, shifts, membership plans, members, leave records, renewals, bulk extensions, income and expense categories, and events. These domain models support the recurring operational work behind managing a fitness business.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  },
+  "reviews": {
+    "title": "Technical review scheduling",
+    "description": "Reviewlytics supports coordinators, review bookings, blocked slots, recurring availability blocks, reminders, push subscriptions, question sessions, activity records, and reporting APIs. The source also contains question generation and text-rewriting endpoints.",
+    "url": "mailto:mail@jassy.in",
+    "source": "code"
+  }
+}

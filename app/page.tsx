@@ -1,483 +1,74 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Download,
-  ExternalLink,
-  Building,
-  Code,
-  Zap,
-  Globe,
-  ArrowRight,
-  Star,
-  Sparkles,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import Image from "next/image"
+import { useEffect, useRef } from "react";
+import projects from "./projects.json";
 
-export default function FuturisticPortfolio() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isVisible, setIsVisible] = useState(false)
+type Project = { title: string; description: string; url: string; source?: string };
+
+export default function Portfolio() {
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setIsVisible(true)
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [])
+    const root = rootRef.current;
+    if (!root) return;
+    const dialog = root.querySelector<HTMLDialogElement>("#project-dialog");
+    if (!dialog) return;
+    const projectContent: Record<string, Project> = projects;
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest<HTMLButtonElement>("button[data-project]");
+      if (button) {
+        const project = projectContent[button.dataset.project ?? ""];
+        if (!project) return;
+        root.querySelector("#dialog-title")!.textContent = project.title;
+        root.querySelector("#dialog-description")!.textContent = project.description;
+        const link = root.querySelector<HTMLAnchorElement>("#project-source")!;
+        link.href = project.url;
+        link.textContent = project.source === "code" ? "Discuss this project" : "View on LinkedIn";
+        root.querySelector(".dialog-note")!.textContent = project.source === "code"
+          ? "Summary based on the project’s feature modules."
+          : "The interface is an illustrative concept. Project details are based on my LinkedIn profile and featured posts.";
+        dialog.showModal();
+      } else if (target.closest(".close-dialog")) {
+        dialog.close();
+      } else if (target === dialog) {
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      }
+    };
+    const year = root.querySelector("#year");
+    if (year) year.textContent = String(new Date().getFullYear());
+    root.addEventListener("click", onClick);
+    return () => root.removeEventListener("click", onClick);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden relative">
-      {/* Animated Background */}
-      <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-teal-900/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_50%)]" />
+    <div ref={rootRef}>
 
-        {/* Floating Particles */}
-        <div className="absolute inset-0">
-          {[...Array(50)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-1 h-1 bg-cyan-400/30 rounded-full animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 3}s`,
-              }}
-            />
-          ))}
-        </div>
+<header><div className={"wrap nav"}><a className={"logo"} href={"#home"} aria-label={"Jassy home"}>{"jassy"}<span>{"."}</span></a><nav aria-label={"Main navigation"}><a href={"#work"}>{"Work"}</a><a href={"#about"}>{"About"}</a><a className={"nav-contact"} href={"#contact"}>{"Let’s talk"}</a></nav></div></header>
+<main id={"home"} className={"wrap"}>
+<section className={"hero"} aria-labelledby={"intro-title"}>
+<div><div className={"hello"}>{"Hey, I’m Jassy"}</div><h1 id={"intro-title"}>{"An engineer."}<br />{"A builder."}<br /><em>{"A curious mind."}</em></h1><p className={"intro"}>{"I’m "}<strong>{"Mohammed Jaseem"}</strong>{" — a backend architect and co-founder of Bizforz. I build reliable SaaS products that make everyday business and institutional operations simpler."}</p><div className={"actions"}><a className={"primary"} href={"#work"}>{"Explore my work"}</a><a className={"text-link"} href={"mailto:mail@jassy.in"}>{"Say hello"}</a></div></div>
+<figure className={"hero-photo"}><div className={"photo-frame"}><img src={"/assets/jassy-aws-color.png"} alt={"Jassy smiling at his desk, with his laptop and monitor"} width={"1254"} height={"1254"} fetchPriority={"high"} /></div><figcaption className={"photo-caption"}><span>{"The person behind the pixels."}</span><span className={"handwritten"}>{"Nice to meet you."}</span></figcaption></figure>
+</section>
+<div className={"currently"}><div className={"current-info"}><svg viewBox={"0 0 24 24"} fill={"none"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"7"} width={"18"} height={"14"} rx={"2"}></rect><path d={"M8 7V4h8v3M3 12c5 3 13 3 18 0M12 12v4"}></path></svg><span>{"Director of Technology at "}<strong>{"Edentu"}</strong><span aria-hidden={"true"}>{"   /   "}</span>{"Co-founder, "}<strong>{"Bizforz"}</strong></span></div><span className={"current-location"}>{"Thoughtful work. Useful things."}</span></div>
+<section id={"work"} className={"work"} aria-labelledby={"work-title"}><div className={"section-head"}><div><div className={"eyebrow"}>{"Products & project highlights"}</div><h2 id={"work-title"}>{"Selected work"}</h2></div><p className={"section-description"}>{"Ideas shaped into products."}<br />{"A look at the work behind the screen."}</p></div>
+<div className={"project-grid"}>
+<article className={"project"}><div className={"project-cover connect-cover"} role={"img"} aria-label={"Illustrative interface concept for Bizforz business operations software"}><div className={"mini-connect"} aria-hidden={"true"}><div className={"mini-nav"}><span className={"connect-logo"}>{"bizforz."}</span><span className={"mini-pill"}>{"One connected ecosystem"}</span></div><div className={"mini-heading"}>{"Your operations."}<br />{"Working together."}</div><div className={"mini-sub"}>{"Workflows. Customers. Support. Learning."}</div><div className={"people"}><div className={"person"}><div className={"avatar"}>{"Flow"}</div><div className={"person-line"}></div><div className={"person-line short"}></div></div><div className={"person"}><div className={"avatar"}>{"CRM"}</div><div className={"person-line"}></div><div className={"person-line short"}></div></div><div className={"person"}><div className={"avatar"}>{"LMS"}</div><div className={"person-line"}></div><div className={"person-line short"}></div></div></div></div><span className={"concept-label"}>{"Interface concept"}</span></div><div className={"project-topline"}><h3>{"Bizforz"}</h3><span className={"project-type"}>{"Co-founder · SaaS"}</span></div><p>{"From Connect to Bizforz Solutions Pvt Ltd. Building a connected ecosystem for business and institutional operations."}</p><button className={"project-link"} data-project={"bizforz"}>{"About the project"}</button></article>
+<article className={"project"}><div className={"project-cover dashboard-cover"} role={"img"} aria-label={"Illustrative GPS fleet interface with a route map and vehicle locations"}><div className={"fleet-preview"} aria-hidden={"true"}><div className={"fleet-preview-head"}><div><strong>{"Fleet overview"}</strong><span>{"Locations. Trips. A clearer picture."}</span></div><span className={"fleet-chip"}>{"GPS tracking"}</span></div><div className={"fleet-map"}><svg viewBox={"0 0 360 190"} fill={"none"} preserveAspectRatio={"xMidYMid slice"}><rect width={"360"} height={"190"} fill={"#edf0e8"}></rect><path d={"M-10 40L110 40 150 0M120 200V102L216 102 250 190M0 130H70L130 70H370M270-10V60L320 110V200M190-10V50L145 95"} stroke={"#fff"} strokeWidth={"12"}></path><path d={"M-10 40L110 40 150 0M120 200V102L216 102 250 190M0 130H70L130 70H370M270-10V60L320 110V200M190-10V50L145 95"} stroke={"#d7dece"} strokeWidth={"1"}></path><rect x={"17"} y={"61"} width={"48"} height={"38"} rx={"8"} fill={"#dce5d1"}></rect><rect x={"177"} y={"124"} width={"32"} height={"47"} rx={"8"} fill={"#dce5d1"}></rect><rect x={"290"} y={"15"} width={"50"} height={"30"} rx={"8"} fill={"#dce5d1"}></rect><circle cx={"245"} cy={"71"} r={"39"} fill={"#6f8b5d"} fillOpacity={".07"} stroke={"#96a889"} strokeDasharray={"4 4"}></circle><path d={"M35 130H70L130 70H245"} stroke={"#668250"} strokeWidth={"4"} strokeLinecap={"round"} strokeLinejoin={"round"}></path><circle cx={"35"} cy={"130"} r={"5"} fill={"#fff"} stroke={"#668250"} strokeWidth={"3"}></circle><circle cx={"245"} cy={"70"} r={"9"} fill={"#668250"} stroke={"#fff"} strokeWidth={"4"}></circle><circle cx={"120"} cy={"150"} r={"6"} fill={"#425fd0"} stroke={"#fff"} strokeWidth={"3"}></circle><rect x={"210"} y={"23"} width={"70"} height={"23"} rx={"5"} fill={"#fff"}></rect><text x={"245"} y={"38"} textAnchor={"middle"} fill={"#506444"} fontSize={"9"} fontFamily={"Arial"}>{"Vehicle 01"}</text></svg><span className={"map-legend"}>{"Route history & geofences"}</span></div><div className={"fleet-preview-foot"}><span>{"Location history"}</span><span>{"Trip replay"}</span><span>{"Speed alerts"}</span></div></div><span className={"concept-label"}>{"Interface concept · Illustrative locations"}</span></div><div className={"project-topline"}><h3>{"GPS & fleet tracking"}</h3><span className={"project-type"}>{"Backend · Telemetry"}</span></div><p>{"A fleet platform for vehicle locations, trip history, geofences, speed alerts, and maintenance."}</p><button className={"project-link"} data-project={"fleet"}>{"About the project"}</button></article>
+</div>
+</section>
+<section id={"client-work"} className={"client-work"} aria-labelledby={"client-title"}><div className={"section-head"}><div><div className={"eyebrow"}>{"Software for everyday operations"}</div><h2 id={"client-title"}>{"Built around real businesses."}</h2></div><p className={"section-description"}>{"Custom software for different businesses, built around the way their teams actually work."}</p></div><div className={"custom-intro"}><p>{"Every business has its own way of working. A bakery tracks ingredients and production. A rental shop follows stock, returns, and payments. A service team coordinates customers, engineers, and follow-ups. I build software around those differences."}</p><p>{"That means understanding the daily workflow, defining who can do what, and connecting the records that matter. From custom forms and approval steps to billing, reports, and integrations, the aim is to give each team a system that fits its operations and can evolve with the business."}</p></div><div className={"client-grid"}><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Bakery & distribution"}</div><h3>{"Herfy Bakery"}</h3><p>{"An operations system covering ingredients, recipes, production batches, sales, returns, and payroll."}</p><div className={"client-meta"}>{"Production · Stock · Billing"}</div><button className={"project-link"} data-project={"bakery"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Transport & logistics"}</div><h3>{"GPS & fleet tracking"}</h3><p>{"Vehicle locations, trip history, geofences, speed alerts, and maintenance in one place."}</p><div className={"client-meta"}>{"Telemetry · Trips · Alerts"}</div><button className={"project-link"} data-project={"fleet"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Service businesses"}</div><h3>{"Ticketing & field service"}</h3><p>{"Service requests, engineer workflows, customer records, and the financial side of field work."}</p><div className={"client-meta"}>{"Workflows · Engineers · Payments"}</div><button className={"project-link"} data-project={"service"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Travel operators"}</div><h3>{"Travelytics"}</h3><p>{"Connecting trips, drivers, vehicles, expenses, payments, and settlements for travel teams."}</p><div className={"client-meta"}>{"Trips · Dispatch · Settlements"}</div><button className={"project-link"} data-project={"travel"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Rental businesses"}</div><h3>{"Rentalytics"}</h3><p>{"Tracking what went out, what came back, and what a customer still owes."}</p><div className={"client-meta"}>{"Inventory · Returns · Ledgers"}</div><button className={"project-link"} data-project={"rental"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Accommodation"}</div><h3>{"Hostellytics"}</h3><p>{"Rooms, member stays, rent renewals, payments, and day-to-day expenses."}</p><div className={"client-meta"}>{"Occupancy · Rent · Renewals"}</div><button className={"project-link"} data-project={"hostel"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Fitness businesses"}</div><h3>{"Gymlytics"}</h3><p>{"A membership system that keeps plans, renewals, member leave, and finances connected."}</p><div className={"client-meta"}>{"Members · Plans · Renewals"}</div><button className={"project-link"} data-project={"gym"}>{"What’s behind it"}</button></article><article className={"client-card"}><div className={"client-category"}><span className={"client-symbol"}><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} aria-hidden={"true"}><rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M3 9h18M8 13h3M8 16h7"}></path></svg></span>{"Learning & assessment"}</div><h3>{"Reviewlytics"}</h3><p>{"Booking reviews, managing availability, and keeping coordinators informed."}</p><div className={"client-meta"}>{"Bookings · Availability · Reminders"}</div><button className={"project-link"} data-project={"reviews"}>{"What’s behind it"}</button></article></div><div className={"backend-story"}><div className={"backend-heading"}><div><div className={"eyebrow"}>{"The foundation behind the products"}</div><h3>{"Different businesses."}<br /><em>{"One backend foundation."}</em></h3></div><p>{"Autolytics is my modular Django and Django REST Framework codebase for business software. It brings together product-specific workflows with shared accounts, access controls, activity logs, notifications, and platform administration. From a bakery’s production run to a vehicle’s trip history, the work is about turning real operational rules into useful software."}</p></div><div className={"backend-pillars"}><div><h4>{"Model the business"}</h4><p>{"Domain-specific APIs and data models for inventory, memberships, service work, bookings, and financial records."}</p></div><div><h4>{"Manage access"}</h4><p>{"JWT authentication, company or organization memberships, and product-specific roles and permissions."}</p></div><div><h4>{"Keep records useful"}</h4><p>{"Reporting, audit histories, notifications, exports, and workflows that connect operational details."}</p></div></div><p className={"backend-more"}>{"The wider platform also includes billing and invoicing, WhatsApp CRM, calendar and expense planning, and project hours and cost tracking. Each product addresses a different operational need, with workflows, permissions, and reporting shaped around the business using it."}</p></div></section>
+<section id={"about"} className={"about"} aria-labelledby={"about-title"}><div><div className={"eyebrow"}>{"Beyond the job title"}</div><h2 id={"about-title"}>{"A little code."}<br />{"A lot of "}<em>{"curiosity."}</em></h2></div><div className={"about-copy"}><p>{"I’m Jaseem. Most people call me Jassy."}</p><p>{"I started with freelance development in 2018. Today, I’m Director of Technology at Edentu Learning Solutions and co-founder of Bizforz Solutions Pvt Ltd, where I work on software for the day-to-day challenges of running institutions and businesses."}</p><p>{"Python and Django are at the core of my work: APIs, multi-tenant systems, integrations, and the infrastructure behind them. I also mentor developers and guide engineering decisions, staying involved from architecture through production. Alongside my engineering roles, I worked as a part-time QA Technical Reviewer at Brototype from 2024 to 2026."}</p><div className={"about-tags"} aria-label={"Areas of work"}><span>{"Python & Django"}</span><span>{"PostgreSQL"}</span><span>{"Multi-tenant SaaS"}</span><span>{"AWS"}</span><span>{"Celery & Redis"}</span></div></div></section>
+<section className={"journey"} aria-labelledby={"journey-title"}><div><div className={"eyebrow"}>{"The path so far"}</div><h2 id={"journey-title"}>{"Building, then"}<br />{"building teams."}</h2></div><div className={"career-list"}><article className={"career-role"}><h3>{"Co-founder"}</h3><p><a href={"https://www.linkedin.com/company/bizforz/"} target={"_blank"} rel={"noopener noreferrer"}>{"Bizforz Solutions Pvt Ltd"}</a></p><time>{"December 2025 – present"}</time><p style={{"marginTop": "9px"}}>{"Leading product vision, the technology roadmap, and backend architecture for business operations software."}</p></article><article className={"career-role"}><h3>{"Director of Technology"}</h3><p>{"Edentu Learning Solutions Pvt Ltd"}</p><time>{"October 2025 – present"}</time><p style={{"marginTop": "9px"}}>{"Previously IT Manager and Software Engineer, building institutional operations software and leading its engineering."}</p></article><article className={"career-role"}><h3>{"QA Technical Reviewer"}</h3><p>{"Brototype · Part-time · Remote"}</p><time>{"October 2024 – November 2026"}</time><p style={{"marginTop": "9px"}}>{"Reviewing technical work and sharing feedback to help developers improve code quality and problem-solving."}</p></article><article className={"career-role"}><h3>{"Backend Team Lead"}</h3><p>{"Eduport Pvt Ltd"}</p><time>{"March – September 2023"}</time><p style={{"marginTop": "9px"}}>{"APIs, payment and accounting integrations, and background processing with Celery."}</p></article><p className={"career-footnote"}>{"Earlier: Junior Software Engineer at Wincept Technologies, following freelance development from 2018."}</p></div></section>
+<section id={"beyond-work"} className={"beyond-work has-photo"} aria-labelledby={"hobbies-title"}><div className={"hobby-layout"}><div><div className={"eyebrow"}>{"Away from the screen"}</div><h2 id={"hobbies-title"}>{"Two wheels."}<br /><em>{"A change of pace."}</em></h2></div><div className={"hobby-copy"}><span className={"hobby-tag"}>{"Bike trips"}</span><p>{"When I’m away from building software, I enjoy heading out on bike trips with my RTX 300."}</p><p>{"A little time on the road, a different view, and space to switch off."}</p></div></div></section>
+<section className={"now"} aria-labelledby={"now-title"}><div><h2 id={"now-title"}>{"On my desk lately"}</h2><span className={"now-date"}>{"Updated December 2026"}</span></div><div className={"now-list"}><div className={"now-item"}><span className={"now-mark"} aria-hidden={"true"}>{"✳"}</span><p>{"Leading backend architecture, infrastructure, and the engineering team at Edentu."}</p></div><div className={"now-item"}><span className={"now-mark"} aria-hidden={"true"}>{"✳"}</span><p>{"Building Bizforz into a connected ecosystem for workflows, CRM, support, and learning."}</p></div><div className={"now-item"}><span className={"now-mark"} aria-hidden={"true"}>{"✳"}</span><p>{"Designing dependable APIs, integrations, and background jobs that keep products running."}</p></div></div></section>
+<section id={"contact"} className={"contact"} aria-labelledby={"contact-title"}><div className={"eyebrow"}>{"Custom software, built around your business"}</div><div className={"contact-content"}><div><h2 id={"contact-title"}>{"Your business."}<br /><em>{"Your way of working."}</em></h2><p className={"contact-lead"}>{"Tell me how your business runs, where work gets stuck, and what your team needs to do better."}</p><p className={"contact-detail"}>{"Whether you manage a fleet, run a shop, coordinate a service team, or have an entirely different operation, I can help turn your requirements into purpose-built software. We can start with one workflow and build toward a connected system for your team."}</p></div><a className={"email-link"} href={"mailto:mail@jassy.in"}>{"mail@jassy.in"}</a></div></section>
+<footer><span>{"© "}<span id={"year"}>{"2026"}</span>{" Mohammed Jaseem"}</span><div className={"socials"}><a href={"https://github.com/mohammedjaseem"} target={"_blank"} rel={"noopener noreferrer"}>{"GitHub"}</a><a href={"https://www.linkedin.com/in/mohammedjaseemtp/"} target={"_blank"} rel={"noopener noreferrer"}>{"LinkedIn"}</a><a href={"https://www.jassy.in/Jassy_resume.pdf"} target={"_blank"} rel={"noopener noreferrer"}>{"Résumé"}</a></div></footer>
+</main>
+<dialog id={"project-dialog"} aria-labelledby={"dialog-title"}><div className={"eyebrow"}>{"Selected work"}</div><div className={"dialog-top"}><h2 id={"dialog-title"}></h2><button className={"close-dialog"} aria-label={"Close project details"}>{"×"}</button></div><p id={"dialog-description"}></p><p className={"dialog-note"}>{"This interface is an illustrative concept, not a screenshot of the live product. Project details are based on my LinkedIn profile and featured posts."}</p><a id={"project-source"} className={"primary dialog-contact"} target={"_blank"} rel={"noopener noreferrer"}>{"View on LinkedIn"}</a></dialog>
 
-        {/* Mouse Follower Gradient */}
-        <div
-          className="absolute w-96 h-96 bg-gradient-radial from-cyan-500/10 to-transparent rounded-full blur-3xl transition-all duration-300 ease-out pointer-events-none"
-          style={{
-            left: mousePosition.x - 192,
-            top: mousePosition.y - 192,
-          }}
-        />
-      </div>
-
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-black/20 border-b border-cyan-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-              Mohammed Jaseem
-            </div>
-            <div className="hidden md:flex space-x-8">
-              {["About", "Experience", "Skills", "Projects", "Contact"].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="relative text-gray-300 hover:text-cyan-400 transition-all duration-300 group"
-                >
-                  {item}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-300 group-hover:w-full" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative z-10 pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div
-              className={`space-y-8 transition-all duration-1000 ${isVisible ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"}`}
-            >
-              <div className="space-y-6">
-                <div className="flex items-center space-x-2 text-cyan-400">
-                  <Sparkles className="w-5 h-5" />
-                  <span className="text-sm font-medium tracking-wider uppercase">Software Engineer</span>
-                </div>
-
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold">
-                  <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-200 bg-clip-text text-transparent">
-                    Mohammed
-                  </span>
-                  <br />
-                  <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                    Jaseem
-                  </span>
-                </h1>
-
-                <p className="text-xl text-gray-300 max-w-2xl leading-relaxed">
-                  Crafting the future through code. Passionate about building innovative solutions that bridge
-                  technology and human experience. Currently leading digital transformation as IT Manager at Edentu.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-4">
-                <Button
-                  asChild
-                  className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white border-0 px-8 py-6 text-lg font-medium rounded-xl shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300"
-                >
-                  <a href="https://www.jassy.in/Mohammed%20Jaseem.pdf" target="_blank" rel="noopener noreferrer">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download Resume
-                  </a>
-                </Button>
-
-                <Button
-                  variant="outline"
-                  asChild
-                  className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 px-8 py-6 text-lg rounded-xl backdrop-blur-sm"
-                >
-                  <a href="#contact">
-                    <Mail className="mr-2 h-5 w-5" />
-                    Get In Touch
-                  </a>
-                </Button>
-              </div>
-
-              <div className="flex space-x-4 pt-4">
-                {[
-                  { icon: Github, href: "https://github.com/mohammedjaseem" },
-                  { icon: Linkedin, href: "https://linkedin.com/in/mohammedjaseem" },
-                ].map(({ icon: Icon, href }, index) => (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    size="icon"
-                    asChild
-                    className="w-12 h-12 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 transition-all duration-300"
-                  >
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      <Icon className="h-5 w-5 text-gray-300 hover:text-cyan-400" />
-                    </a>
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className={`flex justify-center lg:justify-end transition-all duration-1000 delay-300 ${isVisible ? "translate-x-0 opacity-100" : "translate-x-20 opacity-0"}`}
-            >
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <div className="relative w-80 h-80 rounded-full bg-gradient-to-br from-cyan-400/20 to-purple-600/20 p-2 backdrop-blur-sm">
-                  <Image
-                    src="/profile-photo.jpg"
-                    alt="Mohammed Jaseem - Software Engineer at his workspace"
-                    width={300}
-                    height={300}
-                    className="w-full h-full rounded-full object-cover"
-                  />
-                </div>
-
-                {/* Floating Status Indicator */}
-                <div className="absolute -bottom-4 -right-4 bg-black/80 backdrop-blur-sm rounded-2xl p-4 border border-cyan-500/30">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-gray-300">Available for work</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { number: "5+", label: "Years Experience" },
-              { number: "50+", label: "Projects Completed" },
-              { number: "2", label: "Companies Founded" },
-              { number: "100%", label: "Client Satisfaction" },
-            ].map((stat, index) => (
-              <div key={index} className="text-center group">
-                <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 hover:bg-white/10">
-                  <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    {stat.number}
-                  </div>
-                  <div className="text-gray-400 mt-2">{stat.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                About Me
-              </span>
-            </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Transforming ideas into digital reality through innovative technology solutions
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="bg-white/5 backdrop-blur-sm border-white/10 hover:border-cyan-500/50 transition-all duration-300 group">
-              <CardHeader>
-                <CardTitle className="flex items-center text-white group-hover:text-cyan-400 transition-colors">
-                  <Building className="mr-3 h-6 w-6" />
-                  Current Role
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <p className="font-semibold text-lg text-cyan-400">IT Manager at Edentu Pvt Ltd</p>
-                  <p className="text-gray-300 leading-relaxed">
-                    Spearheading digital transformation initiatives, managing cutting-edge IT infrastructure, and
-                    leading cross-functional teams to deliver innovative technology solutions.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/5 backdrop-blur-sm border-white/10 hover:border-purple-500/50 transition-all duration-300 group">
-              <CardHeader>
-                <CardTitle className="flex items-center text-white group-hover:text-purple-400 transition-colors">
-                  <Zap className="mr-3 h-6 w-6" />
-                  Entrepreneurship
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <p className="font-semibold text-lg text-purple-400">Founder of Connect!</p>
-                  <p className="text-gray-300 leading-relaxed">
-                    Building the next generation of connectivity solutions, creating platforms that bring people and
-                    businesses together through innovative technology.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                Tech Arsenal
-              </span>
-            </h2>
-            <p className="text-xl text-gray-300">Cutting-edge technologies I work with</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Frontend Mastery",
-                icon: Code,
-                skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Framer Motion"],
-                gradient: "from-cyan-500 to-blue-500",
-              },
-              {
-                title: "Backend Excellence",
-                icon: Globe,
-                skills: ["Node.js", "Python", "Express.js", "MongoDB", "PostgreSQL", "GraphQL"],
-                gradient: "from-purple-500 to-pink-500",
-              },
-              {
-                title: "DevOps & Cloud",
-                icon: Zap,
-                skills: ["AWS", "Docker", "Kubernetes", "CI/CD", "Terraform", "Monitoring"],
-                gradient: "from-green-500 to-teal-500",
-              },
-            ].map((category, index) => (
-              <Card
-                key={index}
-                className="bg-white/5 backdrop-blur-sm border-white/10 hover:border-cyan-500/50 transition-all duration-500 group hover:scale-105"
-              >
-                <CardHeader>
-                  <CardTitle className="flex items-center text-white group-hover:text-cyan-400 transition-colors">
-                    <div className={`p-3 rounded-xl bg-gradient-to-r ${category.gradient} mr-4`}>
-                      <category.icon className="h-6 w-6 text-white" />
-                    </div>
-                    {category.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 gap-3">
-                    {category.skills.map((skill, skillIndex) => (
-                      <Badge
-                        key={skillIndex}
-                        variant="secondary"
-                        className="bg-white/10 text-gray-300 hover:bg-cyan-500/20 hover:text-cyan-400 transition-all duration-300 justify-center py-2"
-                      >
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                Featured Projects
-              </span>
-            </h2>
-            <p className="text-xl text-gray-300">Innovative solutions that make a difference</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Connect! Platform",
-                description:
-                  "Next-generation networking platform with AI-powered matching and real-time collaboration tools",
-                tech: ["React", "Node.js", "AI/ML", "WebRTC"],
-                gradient: "from-cyan-500 to-blue-500",
-              },
-              {
-                title: "Smart IT Dashboard",
-                description:
-                  "Enterprise-level IT infrastructure monitoring with predictive analytics and automated responses",
-                tech: ["Python", "Django", "TensorFlow", "Docker"],
-                gradient: "from-purple-500 to-pink-500",
-              },
-              {
-                title: "Quantum Portfolio",
-                description: "This futuristic portfolio showcasing modern web technologies and interactive experiences",
-                tech: ["Next.js", "TypeScript", "Framer Motion", "Three.js"],
-                gradient: "from-green-500 to-teal-500",
-              },
-            ].map((project, index) => (
-              <Card
-                key={index}
-                className="bg-white/5 backdrop-blur-sm border-white/10 hover:border-cyan-500/50 transition-all duration-500 group hover:scale-105 overflow-hidden"
-              >
-                <div className={`h-2 bg-gradient-to-r ${project.gradient}`} />
-                <CardHeader>
-                  <CardTitle className="text-white group-hover:text-cyan-400 transition-colors flex items-center justify-between">
-                    {project.title}
-                    <Star className="h-5 w-5 text-yellow-400" />
-                  </CardTitle>
-                  <CardDescription className="text-gray-300 leading-relaxed">{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech, techIndex) => (
-                        <Badge key={techIndex} className="bg-white/10 text-cyan-400 border-cyan-500/30">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 group/btn"
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4 group-hover/btn:rotate-45 transition-transform" />
-                      Explore Project
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                {"Let's Connect"}
-              </span>
-            </h2>
-            <p className="text-xl text-gray-300">Ready to build the future together?</p>
-          </div>
-
-          <div className="max-w-2xl mx-auto">
-            <Card className="bg-white/5 backdrop-blur-sm border-white/10 hover:border-cyan-500/50 transition-all duration-500">
-              <CardContent className="p-8">
-                <div className="space-y-8">
-                  <div className="text-center">
-                    <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                      {
-                        "I'm always excited to discuss innovative projects, cutting-edge technologies, and opportunities to create something extraordinary together."
-                      }
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      asChild
-                      className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white border-0 px-8 py-6 text-lg rounded-xl shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300"
-                    >
-                      <a href="mailto:contact@jassy.in">
-                        <Mail className="mr-2 h-5 w-5" />
-                        Send Message
-                      </a>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      asChild
-                      className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 px-8 py-6 text-lg rounded-xl backdrop-blur-sm"
-                    >
-                      <a href="https://linkedin.com/in/mohammedjaseem" target="_blank" rel="noopener noreferrer">
-                        <Linkedin className="mr-2 h-5 w-5" />
-                        Connect on LinkedIn
-                      </a>
-                    </Button>
-                  </div>
-
-                  <div className="flex justify-center space-x-6 pt-6">
-                    {[
-                      { icon: Github, href: "https://github.com/mohammedjaseem", color: "hover:text-purple-400" },
-                      { icon: Linkedin, href: "https://linkedin.com/in/mohammedjaseem", color: "hover:text-cyan-400" },
-                    ].map(({ icon: Icon, href, color }, index) => (
-                      <a
-                        key={index}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`text-gray-400 ${color} transition-all duration-300 hover:scale-110`}
-                      >
-                        <Icon className="h-8 w-8" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 mt-20">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-gray-400">© 2024 Mohammed Jaseem. Crafted with passion and cutting-edge technology.</p>
-        </div>
-      </footer>
     </div>
-  )
+  );
 }

@@ -1,1 +1,8 @@
 node_modules
+
+# Local build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
